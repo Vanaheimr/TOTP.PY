@@ -19,7 +19,7 @@ the derivation in line with that RFC.
   part of the format: document them, never fix them.
 - **The specification decides, not this code.** It lives in
   [Whitepapers → TimeBasedOneTimePasswords](https://github.com/OpenChargingTechnology/Whitepapers/tree/master/TimeBasedOneTimePasswords):
-  `totp-token-format.md` (final) and `totp-http-authentication.md` (draft). C#
+  `totp-token-format.md` (final) and `totp-http-authentication.md` (final). C#
   (`TOTPGenerator` in Vanaheimr Hermod), TypeScript (`TOTP.TS`) and Rust
   (`TOTP.RS`) implement the same. What is accepted or rejected here must be so
   there: change the specification and its vectors first, then all

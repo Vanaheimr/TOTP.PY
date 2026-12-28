@@ -32,6 +32,11 @@ _BASE64_VALUE: dict[str, int] = {
     )
 }
 _OWS = (" ", "\t")
+# RFC 9110 section 5.6.2 token character (tchar).
+_TCHARS: frozenset[str] = frozenset(
+    "!#$%&'*+-.^_`|~0123456789"
+    "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+)
 
 
 @dataclass(frozen=True, repr=False)
@@ -99,19 +104,21 @@ def _from_base64_utf8(text: str) -> str | None:
 
 
 def _parse_auth_params(text: str) -> dict[str, str]:
-    """Parse a comma-separated list of RFC 9110 auth-params."""
+    """Parse a comma-separated list of RFC 9110 auth-params (1*tchar / quoted-string)."""
     parameters: dict[str, str] = {}
     i = 0
     length = len(text)
 
-    while i < length:
-        while i < length and text[i] in _OWS:
-            i += 1
-        if i >= length:
-            break
+    while i < length and text[i] in _OWS:
+        i += 1
+    if i >= length:
+        raise AuthorizationError(
+            "The TOTP authorization header contains an auth-param without a name!"
+        )
 
+    while True:
         name_start = i
-        while i < length and text[i] not in ("=", ",", " ", "\t"):
+        while i < length and text[i] in _TCHARS:
             i += 1
         name = text[name_start:i]
 
@@ -157,7 +164,7 @@ def _parse_auth_params(text: str) -> dict[str, str]:
             value = "".join(chars)
         else:
             value_start = i
-            while i < length and text[i] not in (",", " ", "\t"):
+            while i < length and text[i] in _TCHARS:
                 i += 1
             value = text[value_start:i]
             if not value:
@@ -175,12 +182,21 @@ def _parse_auth_params(text: str) -> dict[str, str]:
         while i < length and text[i] in _OWS:
             i += 1
 
-        if i < length:
-            if text[i] != ",":
-                raise AuthorizationError(
-                    "The auth-params of the TOTP authorization header must be separated by commas!"
-                )
+        if i >= length:
+            break
+
+        if text[i] != ",":
+            raise AuthorizationError(
+                "The auth-params of the TOTP authorization header must be separated by commas!"
+            )
+        i += 1
+
+        while i < length and text[i] in _OWS:
             i += 1
+        if i >= length:
+            raise AuthorizationError(
+                "The TOTP authorization header contains an auth-param without a name!"
+            )
 
     return parameters
 
@@ -236,7 +252,7 @@ def parse_totp_authorization(header: str) -> TotpCredentials:
             "The given header is not a TOTP authorization header!"
         )
 
-    text = trim_whitespace(header)
+    text = header.strip(" \t")
     scheme_end = -1
     for index, character in enumerate(text):
         if character in _OWS:

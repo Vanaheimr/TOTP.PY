@@ -6,7 +6,7 @@
 
 This package implements the frozen Open Charging Technology TOTP token format
 (v1.0), TLS v1.3 channel binding, constant-time verification, and the
-``Authorization: TOTP`` HTTP authentication scheme (draft).
+``Authorization: TOTP`` HTTP authentication scheme (v1.0).
 
 These are **not** RFC 6238 authenticator-app codes.
 """
