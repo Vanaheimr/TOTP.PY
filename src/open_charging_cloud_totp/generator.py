@@ -42,19 +42,40 @@ class HashAlgorithm(str, Enum):
     SHA512 = "sha512"
     """HMAC-SHA512."""
 
+    SHA3_256 = "sha3-256"
+    """HMAC-SHA3-256."""
+
+    SHA3_384 = "sha3-384"
+    """HMAC-SHA3-384."""
+
+    SHA3_512 = "sha3-512"
+    """HMAC-SHA3-512."""
+
     def __str__(self) -> str:
         return self.value
 
     @classmethod
     def parse(cls, name: str) -> HashAlgorithm:
-        """Parse a canonical algorithm name: ``sha256``, ``sha384`` or ``sha512``."""
+        """Parse a canonical algorithm name: ``sha256``, ``sha384``, ``sha512``, ``sha3-256``, ``sha3-384`` or ``sha3-512``."""
         if isinstance(name, cls):
             return name
         if isinstance(name, str):
             for algorithm in cls:
                 if algorithm.value == name:
                     return algorithm
-        raise TotpError("The hash algorithm must be one of: sha256, sha384, sha512!")
+        raise TotpError(
+            "The hash algorithm must be one of: sha256, sha384, sha512, sha3-256, sha3-384, sha3-512!"
+        )
+
+
+_HASHLIB_NAMES: dict[HashAlgorithm, str] = {
+    HashAlgorithm.SHA256: "sha256",
+    HashAlgorithm.SHA384: "sha384",
+    HashAlgorithm.SHA512: "sha512",
+    HashAlgorithm.SHA3_256: "sha3_256",
+    HashAlgorithm.SHA3_384: "sha3_384",
+    HashAlgorithm.SHA3_512: "sha3_512",
+}
 
 
 DEFAULT_HASH_ALGORITHM: HashAlgorithm = HashAlgorithm.SHA256
@@ -252,14 +273,15 @@ def _totp_of_slot(
     hash_algorithm: HashAlgorithm,
     exporter_material: bytes,
 ) -> str:
+    digestmod = _HASHLIB_NAMES[hash_algorithm]
     slot_bytes = (slot & _MASK64).to_bytes(8, "big")
-    digest = hmac.new(secret_bytes, slot_bytes, hash_algorithm.value).digest()
+    digest = hmac.new(secret_bytes, slot_bytes, digestmod).digest()
 
     # TLS channel binding: a second HMAC over the first digest, keyed with the
     # exporter material, with the same hash algorithm. Empty material means
     # "no binding", never an HMAC with an empty key.
     if exporter_material:
-        digest = hmac.new(exporter_material, digest, hash_algorithm.value).digest()
+        digest = hmac.new(exporter_material, digest, digestmod).digest()
 
     offset = digest[-1] & 0x0F
     digest_len = len(digest)

@@ -146,7 +146,9 @@ class TotpConfig:
         if data.get("hashAlgorithm") is not None:
             raw_alg = data["hashAlgorithm"]
             if not isinstance(raw_alg, str):
-                raise TotpError("The hash algorithm must be one of: sha256, sha384, sha512!")
+                raise TotpError(
+                    "The hash algorithm must be one of: sha256, sha384, sha512, sha3-256, sha3-384, sha3-512!"
+                )
             hash_algorithm = HashAlgorithm.parse(raw_alg)
 
         return cls(

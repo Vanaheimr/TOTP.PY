@@ -205,7 +205,14 @@ class TokenFormatTest(unittest.TestCase):
                 generate_totps_at(TotpOptions(within_secret), NOW)
 
     def test_hash_algorithms_have_canonical_names_only(self) -> None:
-        for alg in (HashAlgorithm.SHA256, HashAlgorithm.SHA384, HashAlgorithm.SHA512):
+        for alg in (
+            HashAlgorithm.SHA256,
+            HashAlgorithm.SHA384,
+            HashAlgorithm.SHA512,
+            HashAlgorithm.SHA3_256,
+            HashAlgorithm.SHA3_384,
+            HashAlgorithm.SHA3_512,
+        ):
             self.assertEqual(HashAlgorithm.parse(str(alg)), alg)
         for bad in ("", "SHA256", "sha-256", " sha256", "sha1", "md5"):
             with self.assertRaises(TotpError):
