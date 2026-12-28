@@ -16,8 +16,12 @@ verified against the vendored conformance vectors on every run.
 
 - The port of [TOTP.ts](https://github.com/Vanaheimr/TOTP.TS) and
   [TOTP.rs](https://github.com/Vanaheimr/TOTP.RS) to Python (pure
-  standard library, Python 3.10+): token generation with HMAC-SHA256, -SHA384
-  and -SHA512, TLS v1.3 channel binding, and the `Authorization: TOTP` scheme.
+  standard library, Python 3.10+): token generation with HMAC-SHA256/384/512
+  and HMAC-SHA3-256/384/512, TLS v1.3 channel binding, strict RFC 9110
+  `Authorization: TOTP` (section 5), and the standalone `TOTP` request header
+  (`format_totp_header` / `parse_totp_header`, section 6).
+- `TotpConfig` (Appendix B JSON serialization including legacy `totpLength`)
+  and `process_url_template()` / `generate_url()` for OCPP dynamic QR URLs.
 - `verify_totp()` and `verify_totp_at()`: whether a token is the one of the
   previous, the current or the next time slot, compared in constant time across
   all three slots. With `TotpOptions(tls_channel_binding=True)` a login takes

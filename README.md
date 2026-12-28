@@ -12,8 +12,11 @@ It can be used e.g. for Secure Dynamic QR-Codes in E-Mobility or a secure
 alternative for legacy HTTP BASIC Authentication mechanisms using
 `Authorization: TOTP login="<b64>", totp="<b64>"`.
 
-> **The token format is frozen and independently specified.** TOTP.ts, TOTP.rs
-> and the C# `TOTPGenerator` in [Vanaheimr Hermod](https://github.com/Vanaheimr/Hermod)
+> **The token format is frozen and independently specified.**
+> [TOTP.NET](https://github.com/Vanaheimr/TOTP.NET) /
+> [Vanaheimr Hermod](https://github.com/Vanaheimr/Hermod) (C#/.NET),
+> [TOTP.ts](https://github.com/Vanaheimr/TOTP.TS) (TypeScript) and
+> [TOTP.rs](https://github.com/Vanaheimr/TOTP.RS) (Rust)
 > derive byte-identical tokens. The written specification and its normative
 > test-vector annex live in
 > [OpenChargingTechnology/Whitepapers → TimeBasedOneTimePasswords](https://github.com/OpenChargingTechnology/Whitepapers/tree/master/TimeBasedOneTimePasswords),
@@ -79,7 +82,7 @@ assert totps.end_time == 1_716_423_810
 | `validity_time` | Slot duration: a positive whole number of seconds (`int` or `timedelta`). | `30` |
 | `totp_length` | Generated token length, `4` to `255`. | `12` |
 | `alphabet` | Alphabet used for token characters: at least 4, no duplicates, no whitespace, nothing outside the Basic Multilingual Plane (no emoji). | Digits, lowercase letters, and uppercase letters |
-| `hash_algorithm` | HMAC hash algorithm: `HashAlgorithm.SHA256`, `SHA384`, or `SHA512` (or `"sha256"`, `"sha384"`, `"sha512"`). | `HashAlgorithm.SHA256` |
+| `hash_algorithm` | HMAC hash algorithm: `HashAlgorithm.SHA256`, `SHA384`, `SHA512`, `SHA3_256`, `SHA3_384`, or `SHA3_512` (or `"sha256"`, `"sha384"`, `"sha512"`, `"sha3-256"`, `"sha3-384"`, `"sha3-512"`). | `HashAlgorithm.SHA256` |
 | `tls_exporter_material` | TLS exporter material (`bytes`) binding the tokens to one TLS session, see below. Empty or `None` means no binding. | `None` |
 | `tls_channel_binding` | For a verifier: the login takes tokens bound to the TLS session only. Without `tls_exporter_material` every token is refused, never verified as a raw one. | `False` |
 
@@ -248,9 +251,34 @@ def verify_request(authorization: str, connection, logins: dict[str, TotpOptions
 
 Answer failures with `401` and `WWW-Authenticate: TOTP`, never telling an
 unknown login from a wrong token. TOTP over Basic Authentication (section 4)
-uses standard RFC 7617 encoding with `generate_totps()`/`verify_totp()`, and
-the standalone `TOTP` request header (`TOTP: <0|1> <token>`, section 6) is
-outside the scope of this library for now.
+uses standard RFC 7617 encoding with `generate_totps()`/`verify_totp()`.
+
+### Standalone `TOTP` request header (section 6)
+
+```python
+from open_charging_cloud_totp import TotpHeaderType, format_totp_header, parse_totp_header
+
+header = format_totp_header(TotpHeaderType.RAW, "CN63y502maVh")
+assert header == "0 CN63y502maVh"
+
+parsed = parse_totp_header("1 gAzxPfYtmRgd")
+assert parsed.header_type is TotpHeaderType.TLS_CHANNEL_BINDING
+assert parsed.value == "gAzxPfYtmRgd"
+```
+
+### Configuration JSON (Appendix B) & URL templates
+
+```python
+from open_charging_cloud_totp import TotpConfig, generate_url, process_url_template
+
+cfg = TotpConfig.from_json('{"sharedSecret": "secure!Charging!", "hashAlgorithm": "sha3-256"}')
+res = generate_url(
+    "https://qr.example.com/{chargingstationid}/{evse}/{TOTP}",
+    cfg.to_options(),
+    charging_station_id="CS1000",
+    evse_id="1",
+)
+```
 
 ## Security notes
 
@@ -263,9 +291,9 @@ breaking every deployed verifier.
   instead of 71.5. An alphabet whose length divides 256 has no bias, such as
   the default one with `-` and `_` appended.
 - **Token length vs. hash length.** The hash is read as a ring buffer, so
-  character `i + hash_length` repeats character `i`. Beyond 32 (`SHA256`), 48
-  (`SHA384`) or 64 characters (`SHA512`) a token gains no security. For a
-  longer token pick a longer hash.
+  character `i + hash_length` repeats character `i`. Beyond 32 (`SHA256` / `SHA3_256`),
+  48 (`SHA384` / `SHA3_384`) or 64 characters (`SHA512` / `SHA3_512`) a token gains
+  no security. For a longer token pick a longer hash.
 
 ## Development
 
