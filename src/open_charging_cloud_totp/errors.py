@@ -22,5 +22,12 @@ class AuthorizationError(ValueError):
     """
 
 
+class TotpHeaderError(ValueError):
+    """Raised when a standalone ``TOTP`` HTTP request header cannot be built or is malformed.
+
+    Never carries untrusted header data or a token value.
+    """
+
+
 class TlsExporterError(ValueError):
     """Raised when a TLS connection cannot provide TLS v1.3 keying material."""

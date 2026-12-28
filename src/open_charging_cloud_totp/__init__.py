@@ -13,7 +13,8 @@ These are **not** RFC 6238 authenticator-app codes.
 
 from __future__ import annotations
 
-from .errors import AuthorizationError, TlsExporterError, TotpError
+from .config import TotpConfig
+from .errors import AuthorizationError, TlsExporterError, TotpError, TotpHeaderError
 from .generator import (
     DEFAULT_ALPHABET,
     DEFAULT_HASH_ALGORITHM,
@@ -30,12 +31,19 @@ from .http_authentication import (
     format_totp_authorization,
     parse_totp_authorization,
 )
+from .http_header import (
+    TotpHeader,
+    TotpHeaderType,
+    format_totp_header,
+    parse_totp_header,
+)
 from .tls import (
     TLS_EXPORTER_LABEL,
     TLS_EXPORTER_LENGTH,
     TlsExporter,
     tls_exporter_material_of,
 )
+from .url_template import TotpUrlResult, generate_url, process_url_template
 from .verification import verify_totp, verify_totp_at
 
 __version__ = "0.1.0"
@@ -51,15 +59,24 @@ __all__ = [
     "TLS_EXPORTER_LENGTH",
     "TlsExporter",
     "TlsExporterError",
+    "TotpConfig",
     "TotpCredentials",
     "TotpError",
+    "TotpHeader",
+    "TotpHeaderError",
+    "TotpHeaderType",
     "TotpOptions",
+    "TotpUrlResult",
     "Totps",
     "__version__",
     "format_totp_authorization",
+    "format_totp_header",
     "generate_totps",
     "generate_totps_at",
+    "generate_url",
     "parse_totp_authorization",
+    "parse_totp_header",
+    "process_url_template",
     "tls_exporter_material_of",
     "verify_totp",
     "verify_totp_at",
