@@ -1,0 +1,66 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "open-charging-cloud-totp"
+version = "0.1.0"
+description = "Open Charging Technology Time-based One-Time Passwords (TOTP) for dynamic QR codes, HTTP authentication and TLS v1.3 channel binding."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+    { name = "Achim Friedland", email = "achim.friedland@graphdefined.com" },
+]
+keywords = ["totp", "ocpp", "ev-charging", "authentication", "channel-binding"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Security :: Cryptography",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/OpenChargingCloud/TOTP.PY"
+Repository = "https://github.com/OpenChargingCloud/TOTP.PY"
+Issues = "https://github.com/OpenChargingCloud/TOTP.PY/issues"
+Specification = "https://github.com/OpenChargingTechnology/Whitepapers/tree/master/TimeBasedOneTimePasswords"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/open_charging_cloud_totp"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/tests",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/LICENSE",
+    "/SECURITY.md",
+    "/pyproject.toml",
+]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_unreachable = true
+packages = ["open_charging_cloud_totp"]
+mypy_path = "src"
