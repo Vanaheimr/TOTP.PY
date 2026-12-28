@@ -1,8 +1,8 @@
 # TOTP.py
 
 The Python implementation of the Open Charging Technology TOTP token format,
-a port of [TOTP.ts](https://github.com/OpenChargingCloud/TOTP.TS) and
-[TOTP.rs](https://github.com/OpenChargingCloud/TOTP.RS):
+a port of [TOTP.ts](https://github.com/Vanaheimr/TOTP.TS) and
+[TOTP.rs](https://github.com/Vanaheimr/TOTP.RS):
 `generate_totps()`, `generate_totps_at()`, `verify_totp()`, `verify_totp_at()`,
 `tls_exporter_material_of()`, and the `Authorization: TOTP` header. The package
 is `open-charging-cloud-totp` (import name `open_charging_cloud_totp`); its API
@@ -26,7 +26,7 @@ the derivation in line with that RFC.
   implementations.
 - **Never edit `tests/vectors/*.json`.** They are generated in Whitepapers and
   copied here byte for byte, via
-  [TOTPConformanceTests](https://github.com/OpenChargingCloud/TOTPConformanceTests),
+  [TOTPConformanceTests](https://github.com/Vanaheimr/TOTPConformanceTests),
   which fails when this copy drifts. Its `AGENTS.md` has the commands.
 - **Zero runtime dependencies**: Python 3.10+ standard library only under `src/`.
 - **Never `str.strip()` or `str.isspace()`** on a secret, an alphabet or a

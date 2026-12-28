@@ -31,9 +31,9 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/OpenChargingCloud/TOTP.PY"
-Repository = "https://github.com/OpenChargingCloud/TOTP.PY"
-Issues = "https://github.com/OpenChargingCloud/TOTP.PY/issues"
+Homepage = "https://github.com/Vanaheimr/TOTP.PY"
+Repository = "https://github.com/Vanaheimr/TOTP.PY"
+Issues = "https://github.com/Vanaheimr/TOTP.PY/issues"
 Specification = "https://github.com/OpenChargingTechnology/Whitepapers/tree/master/TimeBasedOneTimePasswords"
 
 [tool.hatch.build.targets.wheel]

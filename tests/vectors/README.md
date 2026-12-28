@@ -8,7 +8,7 @@ against Hermod (C#), TOTP.ts (TypeScript), TOTP.rs (Rust) and TOTP.py (Python)
 — never edit them here.
 
 To update: regenerate from the conformance suite
-[OpenChargingCloud/TOTPConformanceTests](https://github.com/OpenChargingCloud/TOTPConformanceTests),
+[Vanaheimr/TOTPConformanceTests](https://github.com/Vanaheimr/TOTPConformanceTests),
 whose generator invocation mirrors the annex into this folder —
 
 ```sh

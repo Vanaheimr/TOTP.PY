@@ -1,5 +1,5 @@
 # Copyright (c) 2026 GraphDefined GmbH <achim.friedland@graphdefined.com>
-# This file is part of TOTP.PY <https://github.com/OpenChargingCloud/TOTP.PY>
+# This file is part of TOTP.PY <https://github.com/Vanaheimr/TOTP.PY>
 # SPDX-License-Identifier: Apache-2.0
 
 """TLS v1.3 channel binding helpers (token format specification, section 6)."""

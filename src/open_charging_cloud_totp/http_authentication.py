@@ -1,5 +1,5 @@
 # Copyright (c) 2026 GraphDefined GmbH <achim.friedland@graphdefined.com>
-# This file is part of TOTP.PY <https://github.com/OpenChargingCloud/TOTP.PY>
+# This file is part of TOTP.PY <https://github.com/Vanaheimr/TOTP.PY>
 # SPDX-License-Identifier: Apache-2.0
 
 """The ``Authorization: TOTP`` scheme (totp-http-authentication.md, section 5).

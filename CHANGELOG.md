@@ -14,8 +14,8 @@ verified against the vendored conformance vectors on every run.
 
 ### Added
 
-- The port of [TOTP.ts](https://github.com/OpenChargingCloud/TOTP.TS) and
-  [TOTP.rs](https://github.com/OpenChargingCloud/TOTP.RS) to Python (pure
+- The port of [TOTP.ts](https://github.com/Vanaheimr/TOTP.TS) and
+  [TOTP.rs](https://github.com/Vanaheimr/TOTP.RS) to Python (pure
   standard library, Python 3.10+): token generation with HMAC-SHA256, -SHA384
   and -SHA512, TLS v1.3 channel binding, and the `Authorization: TOTP` scheme.
 - `verify_totp()` and `verify_totp_at()`: whether a token is the one of the

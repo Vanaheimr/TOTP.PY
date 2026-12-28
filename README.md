@@ -1,11 +1,11 @@
 # Time-based One-Time Passwords (TOTPs)
 
-[![CI](https://github.com/OpenChargingCloud/TOTP.PY/actions/workflows/ci.yml/badge.svg)](https://github.com/OpenChargingCloud/TOTP.PY/actions/workflows/ci.yml)
-[![Nightly](https://github.com/OpenChargingCloud/TOTP.PY/actions/workflows/nightly.yml/badge.svg)](https://github.com/OpenChargingCloud/TOTP.PY/actions/workflows/nightly.yml)
+[![CI](https://github.com/Vanaheimr/TOTP.PY/actions/workflows/ci.yml/badge.svg)](https://github.com/Vanaheimr/TOTP.PY/actions/workflows/ci.yml)
+[![Nightly](https://github.com/Vanaheimr/TOTP.PY/actions/workflows/nightly.yml/badge.svg)](https://github.com/Vanaheimr/TOTP.PY/actions/workflows/nightly.yml)
 
 TOTP.py is a pure-Python library for creating Time-based One-Time Passwords
-(TOTPs), a port of [TOTP.ts](https://github.com/OpenChargingCloud/TOTP.TS) and
-[TOTP.rs](https://github.com/OpenChargingCloud/TOTP.RS) with zero runtime
+(TOTPs), a port of [TOTP.ts](https://github.com/Vanaheimr/TOTP.TS) and
+[TOTP.rs](https://github.com/Vanaheimr/TOTP.RS) with zero runtime
 dependencies.
 
 It can be used e.g. for Secure Dynamic QR-Codes in E-Mobility or a secure
@@ -18,7 +18,7 @@ alternative for legacy HTTP BASIC Authentication mechanisms using
 > test-vector annex live in
 > [OpenChargingTechnology/Whitepapers → TimeBasedOneTimePasswords](https://github.com/OpenChargingTechnology/Whitepapers/tree/master/TimeBasedOneTimePasswords),
 > and all implementations are held to that annex by the conformance suite
-> [TOTPConformanceTests](https://github.com/OpenChargingCloud/TOTPConformanceTests).
+> [TOTPConformanceTests](https://github.com/Vanaheimr/TOTPConformanceTests).
 > The format was developed for **OCPP v2.1**, which specifies it in use case
 > C25 *"Ad hoc payment via a QR code"* as *"TOTP algorithm, version 1"* —
 > exactly this format with HMAC-SHA256 and the default Base62 alphabet.
@@ -30,7 +30,7 @@ alternative for legacy HTTP BASIC Authentication mechanisms using
 The package is not on PyPI yet:
 
 ```sh
-pip install "git+https://github.com/OpenChargingCloud/TOTP.PY.git"
+pip install "git+https://github.com/Vanaheimr/TOTP.PY.git"
 ```
 
 It requires Python 3.10+, has **zero runtime dependencies** (Python standard
@@ -276,7 +276,7 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 The suite runs the canonical conformance vectors vendored under
 `tests/vectors/` (`tests/test_vectors.py`). They come from the normative annex
 of the specification and are regenerated via
-[TOTPConformanceTests](https://github.com/OpenChargingCloud/TOTPConformanceTests),
+[TOTPConformanceTests](https://github.com/Vanaheimr/TOTPConformanceTests),
 never edited here.
 
 ## License

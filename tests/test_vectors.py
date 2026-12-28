@@ -1,10 +1,10 @@
 # Copyright (c) 2026 GraphDefined GmbH <achim.friedland@graphdefined.com>
-# This file is part of TOTP.PY <https://github.com/OpenChargingCloud/TOTP.PY>
+# This file is part of TOTP.PY <https://github.com/Vanaheimr/TOTP.PY>
 # SPDX-License-Identifier: Apache-2.0
 
 """The canonical conformance vectors, vendored from the normative annex of the
 specification. Never edited here: they are regenerated via
-https://github.com/OpenChargingCloud/TOTPConformanceTests.
+https://github.com/Vanaheimr/TOTPConformanceTests.
 """
 
 from __future__ import annotations
