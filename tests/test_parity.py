@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import unittest
 
-from open_charging_cloud_totp import (
+from vanaheimr_totp import (
     HashAlgorithm,
     TotpConfig,
     TotpError,

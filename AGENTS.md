@@ -5,7 +5,7 @@ a port of [TOTP.ts](https://github.com/Vanaheimr/TOTP.TS) and
 [TOTP.rs](https://github.com/Vanaheimr/TOTP.RS):
 `generate_totps()`, `generate_totps_at()`, `verify_totp()`, `verify_totp_at()`,
 `tls_exporter_material_of()`, and the `Authorization: TOTP` header. The package
-is `open-charging-cloud-totp` (import name `open_charging_cloud_totp`); its API
+is `vanaheimr-totp` (import name `vanaheimr_totp`); its API
 is documented in `README.md`.
 
 These are **not** the codes of an authenticator app (RFC 6238). Do not bring
@@ -32,7 +32,7 @@ the derivation in line with that RFC.
 - **Never `str.strip()` or `str.isspace()`** on a secret, an alphabet or a
   login: Python treats U+0085 and U+001C..U+001F as whitespace, C#/Rust treat
   U+0085 as whitespace, and JavaScript treats U+FEFF as whitespace. Use
-  `src/open_charging_cloud_totp/whitespace.py`, which has the exact list of
+  `src/vanaheimr_totp/whitespace.py`, which has the exact list of
   the specification.
 - **Lengths count UTF-16 code units**, as in C#, JavaScript and Rust, not
   Unicode scalar values (`len(s)`) and not UTF-8 bytes.
@@ -50,12 +50,12 @@ the derivation in line with that RFC.
 
 | Path | What |
 | --- | --- |
-| `src/open_charging_cloud_totp/generator.py` | options and token generation |
-| `src/open_charging_cloud_totp/verification.py` | constant-time verification |
-| `src/open_charging_cloud_totp/http_authentication.py` | formats and parses `Authorization: TOTP` |
-| `src/open_charging_cloud_totp/tls.py` | exporter material protocol & helper |
-| `src/open_charging_cloud_totp/whitespace.py` | whitespace as the specification lists it |
-| `src/open_charging_cloud_totp/errors.py` | the errors and their messages |
+| `src/vanaheimr_totp/generator.py` | options and token generation |
+| `src/vanaheimr_totp/verification.py` | constant-time verification |
+| `src/vanaheimr_totp/http_authentication.py` | formats and parses `Authorization: TOTP` |
+| `src/vanaheimr_totp/tls.py` | exporter material protocol & helper |
+| `src/vanaheimr_totp/whitespace.py` | whitespace as the specification lists it |
+| `src/vanaheimr_totp/errors.py` | the errors and their messages |
 | `tests/test_vectors.py` | the vendored vectors |
 | `tests/test_*.py` | what no vector can say |
 

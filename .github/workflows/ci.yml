@@ -62,4 +62,4 @@ jobs:
       - name: Smoke test installed wheel
         run: |
           python -m pip install dist/*.whl
-          python -c "from open_charging_cloud_totp import generate_totps_at, TotpOptions; assert generate_totps_at(TotpOptions('secure!Charging!'), 1_716_423_785_000).current == 'CN63y502maVh'"
+          python -c "from vanaheimr_totp import generate_totps_at, TotpOptions; assert generate_totps_at(TotpOptions('secure!Charging!'), 1_716_423_785_000).current == 'CN63y502maVh'"

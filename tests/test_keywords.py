@@ -1,6 +1,6 @@
 import unittest
 
-from open_charging_cloud_totp import TotpConfig, TotpOptions, generate_totps, verify_totp
+from vanaheimr_totp import TotpConfig, TotpOptions, generate_totps, verify_totp
 
 
 class KeywordTests(unittest.TestCase):

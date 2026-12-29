@@ -3,7 +3,7 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "open-charging-cloud-totp"
+name = "vanaheimr-totp"
 version = "0.1.0"
 description = "Open Charging Technology Time-based One-Time Passwords (TOTP) for dynamic QR codes, HTTP authentication and TLS v1.3 channel binding."
 readme = "README.md"
@@ -37,7 +37,7 @@ Issues = "https://github.com/Vanaheimr/TOTP.PY/issues"
 Specification = "https://github.com/OpenChargingTechnology/Whitepapers/tree/master/TimeBasedOneTimePasswords"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/open_charging_cloud_totp"]
+packages = ["src/vanaheimr_totp"]
 
 [tool.hatch.build.targets.sdist]
 include = [
@@ -62,5 +62,5 @@ ignore = ["E501"]
 python_version = "3.10"
 strict = true
 warn_unreachable = true
-packages = ["open_charging_cloud_totp"]
+packages = ["vanaheimr_totp"]
 mypy_path = "src"

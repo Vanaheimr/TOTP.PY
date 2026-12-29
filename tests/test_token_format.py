@@ -11,7 +11,7 @@ import time
 import unittest
 from datetime import datetime, timedelta, timezone
 
-from open_charging_cloud_totp import (
+from vanaheimr_totp import (
     DEFAULT_ALPHABET,
     DEFAULT_HASH_ALGORITHM,
     DEFAULT_TOTP_LENGTH,

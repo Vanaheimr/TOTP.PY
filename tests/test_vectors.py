@@ -14,12 +14,13 @@ import unittest
 from pathlib import Path
 from typing import Any
 
-from open_charging_cloud_totp import (
+from vanaheimr_totp import (
     DEFAULT_ALPHABET,
     DEFAULT_HASH_ALGORITHM,
     DEFAULT_TOTP_LENGTH,
     DEFAULT_VALIDITY_TIME,
     AuthorizationError,
+    TotpConfig,
     TotpError,
     TotpHeaderError,
     TotpHeaderType,
@@ -31,6 +32,7 @@ from open_charging_cloud_totp import (
     generate_totps_at,
     parse_totp_authorization,
     parse_totp_header,
+    process_url_template,
 )
 
 VECTORS_DIR = Path(__file__).resolve().parent / "vectors"
@@ -179,6 +181,39 @@ class VendoredVectorsTest(unittest.TestCase):
         for vector in data["invalidInputs"]:
             with self.subTest(invalid_input=vector["id"]), self.assertRaises(TotpHeaderError):
                 format_totp_header(vector["input"]["type"], vector["input"]["value"])
+
+    def test_config_vectors(self) -> None:
+        data = _load("totp-config-vectors.json")
+        self.assertGreaterEqual(len(data["vectors"]), 10)
+        for vector in data["vectors"]:
+            with self.subTest(config=vector["id"]):
+                if vector["expected"] is None:
+                    with self.assertRaises(TotpError):
+                        TotpConfig.from_json(vector["json"])
+                else:
+                    parsed = TotpConfig.from_json(vector["json"])
+                    self.assertEqual(parsed.to_dict(), vector["expected"])
+
+    def test_url_template_and_ocpp_v1_vectors(self) -> None:
+        url_vectors = _load("totp-url-template-vectors.json")["vectors"]
+        ocpp_vectors = _load("totp-ocpp-v1-vectors.json")["vectors"]
+        self.assertGreaterEqual(len(url_vectors), 3)
+        self.assertGreaterEqual(len(ocpp_vectors), 2)
+        for vector in [*url_vectors, *ocpp_vectors]:
+            with self.subTest(url=vector["id"]):
+                cfg = TotpConfig.from_dict(vector["config"])
+                token = generate_totps_at(cfg.to_options(), vector["timestamp"]).current
+                params = vector["params"]
+                actual = process_url_template(
+                    vector["template"],
+                    token,
+                    version=params.get("version"),
+                    charging_station_id=params.get("chargingStationId"),
+                    evse_id=params.get("evseId"),
+                    connector_id=params.get("connectorId"),
+                    ev_roaming_evse_id=params.get("evRoamingEVSEId"),
+                )
+                self.assertEqual(actual, vector["expected"])
 
 
 if __name__ == "__main__":

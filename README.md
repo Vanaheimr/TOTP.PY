@@ -42,7 +42,7 @@ library only), and ships PEP 561 type annotations (`py.typed`).
 ## Usage
 
 ```python
-from open_charging_cloud_totp import TotpOptions, generate_totps
+from vanaheimr_totp import TotpOptions, generate_totps
 
 totps = generate_totps(TotpOptions("secure!Charging!"))
 
@@ -54,7 +54,7 @@ Everything else has a default, and can be set on `TotpOptions` or passed
 directly as arguments:
 
 ```python
-from open_charging_cloud_totp import HashAlgorithm, TotpOptions, generate_totps_at
+from vanaheimr_totp import HashAlgorithm, TotpOptions, generate_totps_at
 
 options = TotpOptions(
     shared_secret="secure!Charging!",
@@ -117,7 +117,7 @@ time slot. That is the acceptance window of the specification; it cannot be
 widened — a deployment that needs more tolerance takes a longer `validity_time`.
 
 ```python
-from open_charging_cloud_totp import TotpOptions, verify_totp_at
+from vanaheimr_totp import TotpOptions, verify_totp_at
 
 options = TotpOptions("secure!Charging!")
 
@@ -157,7 +157,7 @@ protocol — which matches `OpenSSL.SSL.Connection` from
 [pyOpenSSL](https://www.pyopenssl.org/) natively:
 
 ```python
-from open_charging_cloud_totp import TotpOptions, generate_totps, tls_exporter_material_of
+from vanaheimr_totp import TotpOptions, generate_totps, tls_exporter_material_of
 
 def bound_totps(connection):
     material = tls_exporter_material_of(connection)
@@ -183,7 +183,7 @@ login's configuration says so, on both sides, so a client cannot downgrade a
 binding.
 
 ```python
-from open_charging_cloud_totp import format_totp_authorization, parse_totp_authorization
+from vanaheimr_totp import format_totp_authorization, parse_totp_authorization
 
 header = format_totp_authorization("chargingstation-0001", "CN63y502maVh")
 assert header == 'TOTP login="Y2hhcmdpbmdzdGF0aW9uLTAwMDE=", totp="Q042M3k1MDJtYVZo"'
@@ -206,7 +206,7 @@ On the server, look up the login's configuration and hand the token to
 `verify_totp()`:
 
 ```python
-from open_charging_cloud_totp import (
+from vanaheimr_totp import (
     AuthorizationError,
     TlsExporterError,
     TotpError,
@@ -256,7 +256,7 @@ uses standard RFC 7617 encoding with `generate_totps()`/`verify_totp()`.
 ### Standalone `TOTP` request header (section 6)
 
 ```python
-from open_charging_cloud_totp import TotpHeaderType, format_totp_header, parse_totp_header
+from vanaheimr_totp import TotpHeaderType, format_totp_header, parse_totp_header
 
 header = format_totp_header(TotpHeaderType.RAW, "CN63y502maVh")
 assert header == "0 CN63y502maVh"
@@ -269,7 +269,7 @@ assert parsed.value == "gAzxPfYtmRgd"
 ### Configuration JSON (Appendix B) & URL templates
 
 ```python
-from open_charging_cloud_totp import TotpConfig, generate_url, process_url_template
+from vanaheimr_totp import TotpConfig, generate_url, process_url_template
 
 cfg = TotpConfig.from_json('{"sharedSecret": "secure!Charging!", "hashAlgorithm": "sha3-256"}')
 res = generate_url(
