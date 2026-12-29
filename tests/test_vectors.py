@@ -47,20 +47,10 @@ def _generate_via_options(inp: dict[str, Any]) -> Totps:
     material = bytes.fromhex(material_hex) if material_hex is not None else None
     options = TotpOptions(
         shared_secret=inp["sharedSecret"],
-        validity_time=(
-            inp["validityTimeSeconds"]
-            if "validityTimeSeconds" in inp
-            else DEFAULT_VALIDITY_TIME
-        ),
-        totp_length=(
-            inp["totpLength"] if "totpLength" in inp else DEFAULT_TOTP_LENGTH
-        ),
-        alphabet=inp["alphabet"] if "alphabet" in inp else DEFAULT_ALPHABET,
-        hash_algorithm=(
-            inp["hashAlgorithm"]
-            if "hashAlgorithm" in inp
-            else DEFAULT_HASH_ALGORITHM
-        ),
+        validity_time=(inp.get("validityTimeSeconds", DEFAULT_VALIDITY_TIME)),
+        totp_length=(inp.get("totpLength", DEFAULT_TOTP_LENGTH)),
+        alphabet=inp.get("alphabet", DEFAULT_ALPHABET),
+        hash_algorithm=(inp.get("hashAlgorithm", DEFAULT_HASH_ALGORITHM)),
         tls_exporter_material=material,
     )
     return generate_totps_at(options, inp["unixTimestampMillis"])
@@ -100,12 +90,8 @@ class VendoredVectorsTest(unittest.TestCase):
                     self.assertEqual(totps.previous, expected["previous"])
                     self.assertEqual(totps.current, expected["current"])
                     self.assertEqual(totps.next, expected["next"])
-                    self.assertEqual(
-                        totps.remaining_time, expected["remainingTimeSeconds"]
-                    )
-                    self.assertEqual(
-                        totps.end_time, expected["endTimeUnixSeconds"]
-                    )
+                    self.assertEqual(totps.remaining_time, expected["remainingTimeSeconds"])
+                    self.assertEqual(totps.end_time, expected["endTimeUnixSeconds"])
 
     def test_invalid_input_vectors(self) -> None:
         data = _load("totp-invalid-inputs.json")
@@ -155,16 +141,12 @@ class VendoredVectorsTest(unittest.TestCase):
                 self.assertEqual(parsed.totp, vector["expected"]["totp"])
 
         for vector in data["invalidHeaders"]:
-            with self.subTest(invalid=vector["id"]):
-                with self.assertRaises(AuthorizationError):
-                    parse_totp_authorization(vector["header"])
+            with self.subTest(invalid=vector["id"]), self.assertRaises(AuthorizationError):
+                parse_totp_authorization(vector["header"])
 
         for vector in data.get("invalidInputs", []):
-            with self.subTest(invalid_input=vector["id"]):
-                with self.assertRaises(AuthorizationError):
-                    format_totp_authorization(
-                        vector["input"]["login"], vector["input"]["totp"]
-                    )
+            with self.subTest(invalid_input=vector["id"]), self.assertRaises(AuthorizationError):
+                format_totp_authorization(vector["input"]["login"], vector["input"]["totp"])
 
     def test_http_header_vectors(self) -> None:
         data = _load("totp-http-header-vectors.json")
@@ -187,20 +169,16 @@ class VendoredVectorsTest(unittest.TestCase):
         for vector in data["parseVectors"]:
             with self.subTest(parse=vector["id"]):
                 parsed = parse_totp_header(vector["header"])
-                self.assertEqual(
-                    parsed.header_type, TotpHeaderType(vector["expected"]["type"])
-                )
+                self.assertEqual(parsed.header_type, TotpHeaderType(vector["expected"]["type"]))
                 self.assertEqual(parsed.value, vector["expected"]["value"])
 
         for vector in data["invalidHeaders"]:
-            with self.subTest(invalid=vector["id"]):
-                with self.assertRaises(TotpHeaderError):
-                    parse_totp_header(vector["header"])
+            with self.subTest(invalid=vector["id"]), self.assertRaises(TotpHeaderError):
+                parse_totp_header(vector["header"])
 
         for vector in data["invalidInputs"]:
-            with self.subTest(invalid_input=vector["id"]):
-                with self.assertRaises(TotpHeaderError):
-                    format_totp_header(vector["input"]["type"], vector["input"]["value"])
+            with self.subTest(invalid_input=vector["id"]), self.assertRaises(TotpHeaderError):
+                format_totp_header(vector["input"]["type"], vector["input"]["value"])
 
 
 if __name__ == "__main__":

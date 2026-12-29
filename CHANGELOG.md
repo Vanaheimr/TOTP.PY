@@ -12,6 +12,8 @@ verified against the vendored conformance vectors on every run.
 
 ## [Unreleased]
 
+- Support options= and shared_secret= in generate_totps and verify_totp. Reject ambiguous combinations. Integral JSON validityTime values such as 30.0 are accepted and serialized as 30.
+
 ### Added
 
 - The port of [TOTP.ts](https://github.com/Vanaheimr/TOTP.TS) and

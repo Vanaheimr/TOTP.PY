@@ -413,7 +413,7 @@ def generate_totps_at(
 
 @overload
 def generate_totps(
-    options: TotpOptions,
+    shared_secret_or_options: TotpOptions,
     *,
     timestamp: int | float | datetime | None = None,
 ) -> Totps: ...
@@ -421,6 +421,27 @@ def generate_totps(
 
 @overload
 def generate_totps(
+    shared_secret_or_options: str,
+    validity_time: int | float | timedelta | None = None,
+    totp_length: int | float | None = None,
+    alphabet: str | None = None,
+    timestamp: int | float | datetime | None = None,
+    hash_algorithm: HashAlgorithm | str | None = None,
+    tls_exporter_material: bytes | bytearray | memoryview | None = None,
+) -> Totps: ...
+
+
+@overload
+def generate_totps(
+    *,
+    options: TotpOptions,
+    timestamp: int | float | datetime | None = None,
+) -> Totps: ...
+
+
+@overload
+def generate_totps(
+    *,
     shared_secret: str,
     validity_time: int | float | timedelta | None = None,
     totp_length: int | float | None = None,
@@ -432,13 +453,16 @@ def generate_totps(
 
 
 def generate_totps(
-    shared_secret_or_options: str | TotpOptions,
+    shared_secret_or_options: str | TotpOptions | None = None,
     validity_time: int | float | timedelta | None = None,
     totp_length: int | float | None = None,
     alphabet: str | None = None,
     timestamp: int | float | datetime | None = None,
     hash_algorithm: HashAlgorithm | str | None = None,
     tls_exporter_material: bytes | bytearray | memoryview | None = None,
+    *,
+    options: TotpOptions | None = None,
+    shared_secret: str | None = None,
 ) -> Totps:
     """Generate the tokens of this moment (or ``timestamp``).
 
@@ -446,11 +470,17 @@ def generate_totps(
     optional parameters. Raises :class:`TotpError` on invalid options or a
     timestamp before the Unix epoch.
     """
-    if isinstance(shared_secret_or_options, TotpOptions):
-        options = shared_secret_or_options
-    else:
+    if sum(value is not None for value in (shared_secret_or_options, options, shared_secret)) != 1:
+        raise TypeError("Pass exactly one options object or shared secret")
+    if shared_secret_or_options is not None:
+        if isinstance(shared_secret_or_options, TotpOptions):
+            options = shared_secret_or_options
+        else:
+            shared_secret = shared_secret_or_options
+    if options is None:
+        assert shared_secret is not None
         options = TotpOptions(
-            shared_secret=shared_secret_or_options,
+            shared_secret=shared_secret,
             validity_time=(
                 DEFAULT_VALIDITY_TIME if validity_time is None else validity_time
             ),

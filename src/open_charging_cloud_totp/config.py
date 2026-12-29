@@ -106,6 +106,9 @@ class TotpConfig:
         validity_time: int | None = None
         if data.get("validityTime") is not None:
             raw_validity = data["validityTime"]
+            # Older Hermod deployments wrote TimeSpan.TotalSeconds as a JSON float.
+            if isinstance(raw_validity, float) and raw_validity.is_integer():
+                raw_validity = int(raw_validity)
             if isinstance(raw_validity, bool) or not isinstance(raw_validity, int) or raw_validity <= 0:
                 raise TotpError(
                     "The validity time must be a positive integer number of seconds!"

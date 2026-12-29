@@ -23,7 +23,7 @@ from .generator import (
 )
 
 
-def _is_one_of(totp: str, totps: Totps) -> bool:
+def _is_one_of(totp: object, totps: Totps) -> bool:
     """Compare with all three slots, always, in constant time."""
     if not isinstance(totp, str):
         return False
@@ -78,7 +78,7 @@ def verify_totp_at(
 @overload
 def verify_totp(
     totp: str,
-    options: TotpOptions,
+    shared_secret_or_options: TotpOptions,
     *,
     timestamp: int | float | datetime | None = None,
 ) -> bool: ...
@@ -87,6 +87,30 @@ def verify_totp(
 @overload
 def verify_totp(
     totp: str,
+    shared_secret_or_options: str,
+    validity_time: int | float | timedelta | None = None,
+    totp_length: int | float | None = None,
+    alphabet: str | None = None,
+    timestamp: int | float | datetime | None = None,
+    hash_algorithm: HashAlgorithm | str | None = None,
+    tls_exporter_material: bytes | bytearray | memoryview | None = None,
+    tls_channel_binding: bool = False,
+) -> bool: ...
+
+
+@overload
+def verify_totp(
+    totp: str,
+    *,
+    options: TotpOptions,
+    timestamp: int | float | datetime | None = None,
+) -> bool: ...
+
+
+@overload
+def verify_totp(
+    totp: str,
+    *,
     shared_secret: str,
     validity_time: int | float | timedelta | None = None,
     totp_length: int | float | None = None,
@@ -100,7 +124,7 @@ def verify_totp(
 
 def verify_totp(
     totp: str,
-    shared_secret_or_options: str | TotpOptions,
+    shared_secret_or_options: str | TotpOptions | None = None,
     validity_time: int | float | timedelta | None = None,
     totp_length: int | float | None = None,
     alphabet: str | None = None,
@@ -108,16 +132,25 @@ def verify_totp(
     hash_algorithm: HashAlgorithm | str | None = None,
     tls_exporter_material: bytes | bytearray | memoryview | None = None,
     tls_channel_binding: bool = False,
+    *,
+    options: TotpOptions | None = None,
+    shared_secret: str | None = None,
 ) -> bool:
     """Whether ``totp`` is valid for the current system time (or ``timestamp``).
 
     See :func:`verify_totp_at`.
     """
-    if isinstance(shared_secret_or_options, TotpOptions):
-        options = shared_secret_or_options
-    else:
+    if sum(value is not None for value in (shared_secret_or_options, options, shared_secret)) != 1:
+        raise TypeError("Pass exactly one options object or shared secret")
+    if shared_secret_or_options is not None:
+        if isinstance(shared_secret_or_options, TotpOptions):
+            options = shared_secret_or_options
+        else:
+            shared_secret = shared_secret_or_options
+    if options is None:
+        assert shared_secret is not None
         options = TotpOptions(
-            shared_secret=shared_secret_or_options,
+            shared_secret=shared_secret,
             validity_time=(
                 DEFAULT_VALIDITY_TIME if validity_time is None else validity_time
             ),

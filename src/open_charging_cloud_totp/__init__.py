@@ -49,14 +49,14 @@ from .verification import verify_totp, verify_totp_at
 __version__ = "0.1.0"
 
 __all__ = [
-    "AuthorizationError",
     "DEFAULT_ALPHABET",
     "DEFAULT_HASH_ALGORITHM",
     "DEFAULT_TOTP_LENGTH",
     "DEFAULT_VALIDITY_TIME",
-    "HashAlgorithm",
     "TLS_EXPORTER_LABEL",
     "TLS_EXPORTER_LENGTH",
+    "AuthorizationError",
+    "HashAlgorithm",
     "TlsExporter",
     "TlsExporterError",
     "TotpConfig",

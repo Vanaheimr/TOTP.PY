@@ -81,9 +81,8 @@ class TlsExporterTest(unittest.TestCase):
     def test_rejects_invalid_length(self) -> None:
         conn = _FakeTlsConnection("TLSv1.3")
         for bad in (0, -1, 1.5, True, False):
-            with self.subTest(length=bad):
-                with self.assertRaises(TlsExporterError):
-                    tls_exporter_material_of(conn, length=bad)  # type: ignore[arg-type]
+            with self.subTest(length=bad), self.assertRaises(TlsExporterError):
+                tls_exporter_material_of(conn, length=bad)  # type: ignore[arg-type]
 
     def test_wraps_library_errors_and_wrong_returned_length(self) -> None:
         failing = _FakeTlsConnection("TLSv1.3", RuntimeError("handshake incomplete"))

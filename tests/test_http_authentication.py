@@ -91,9 +91,8 @@ class HttpAuthenticationTest(unittest.TestCase):
             "Qä",
             "QR==",  # non-zero unused bits
         ):
-            with self.subTest(bad=bad):
-                with self.assertRaises(AuthorizationError):
-                    parse_totp_authorization(f'TOTP login="{bad}", {TOTP_PARAM}')
+            with self.subTest(bad=bad), self.assertRaises(AuthorizationError):
+                parse_totp_authorization(f'TOTP login="{bad}", {TOTP_PARAM}')
 
     def test_rejects_invalid_utf8(self) -> None:
         with self.assertRaises(AuthorizationError):
@@ -132,9 +131,8 @@ class HttpAuthenticationTest(unittest.TestCase):
             "TOTP login=QQ",
             'TOTP login="ICAg", totp=QQ',
         ):
-            with self.subTest(header=header):
-                with self.assertRaises(AuthorizationError):
-                    parse_totp_authorization(header)  # type: ignore[arg-type]
+            with self.subTest(header=header), self.assertRaises(AuthorizationError):
+                parse_totp_authorization(header)  # type: ignore[arg-type]
 
 
 if __name__ == "__main__":

@@ -310,3 +310,6 @@ never edited here.
 ## License
 
 Apache License 2.0 — see [LICENSE](LICENSE).
+
+
+Support options= and shared_secret= in generate_totps and verify_totp. Reject ambiguous combinations. Integral JSON validityTime values such as 30.0 are accepted and serialized as 30.
